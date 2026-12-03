@@ -14,7 +14,7 @@
   </div>
 
   <div class="mx-auto grid max-w-[900px] grid-cols-1 gap-4">
-    {#each content.development.commands as group}
+    {#each content.development.commands as group (group.title)}
       {#if group.command}
         <CommandCard
           title={group.title}

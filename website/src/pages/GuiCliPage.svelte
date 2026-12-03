@@ -12,7 +12,7 @@
   </div>
 
   <div class="mx-auto grid max-w-[900px] grid-cols-1 gap-4">
-    {#each content.guiCli.cards as card}
+    {#each content.guiCli.cards as card (card.title)}
       {#if card.command}
         <CommandCard
           title={card.title}

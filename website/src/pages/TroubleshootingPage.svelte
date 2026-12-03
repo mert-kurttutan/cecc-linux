@@ -25,7 +25,7 @@
       className="text-left"
     />
     <ul class="grid gap-3 rounded-lg border border-slate-200 bg-white py-4 pr-4 pl-8 text-left dark:border-slate-700 dark:bg-slate-900">
-      {#each content.troubleshooting.items as item}
+      {#each content.troubleshooting.items as item (item)}
         <li class="leading-relaxed text-slate-700 dark:text-slate-300">{item}</li>
       {/each}
     </ul>

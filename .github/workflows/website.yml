@@ -1,0 +1,47 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/website.yml'
+      - 'website/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/website.yml'
+      - 'website/**'
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    name: Lint, check, and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check Svelte and TypeScript
+        run: npm run check
+
+      - name: Build website
+        run: npm run build
