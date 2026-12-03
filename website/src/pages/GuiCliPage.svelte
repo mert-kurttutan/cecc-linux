@@ -11,6 +11,20 @@
     <p class="mx-auto max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">{content.guiCli.intro}</p>
   </div>
 
+  <figure class="mx-auto mb-8 max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <img
+      class="block h-auto w-full"
+      src="/example-demo.gif"
+      alt={content.guiCli.demoAlt}
+      loading="lazy"
+      width="2560"
+      height="1600"
+    />
+    <figcaption class="px-4 py-3 text-sm text-slate-600 dark:text-slate-400">
+      {content.guiCli.demoCaption}
+    </figcaption>
+  </figure>
+
   <div class="mx-auto grid max-w-[900px] grid-cols-1 gap-4">
     {#each content.guiCli.cards as card}
       {#if card.command}

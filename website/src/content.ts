@@ -91,6 +91,8 @@ export type SiteContent = {
   guiCli: {
     title: string
     intro: string
+    demoAlt: string
+    demoCaption: string
     cards: CardItem[]
   }
   driver: {
@@ -200,6 +202,10 @@ const installCommands = {
 const workflowCommands = {
   gui: 'excalibur-control-center-gui',
   cli: 'excalibur-control-center-cli status\nexcalibur-control-center-cli gpu get\nexcalibur-control-center-cli keyboard get all',
+  profiles:
+    'excalibur-control-center-cli system list\nexcalibur-control-center-cli system get\nexcalibur-control-center-cli system set gaming',
+  lighting:
+    'excalibur-control-center-cli keyboard list\nexcalibur-control-center-cli keyboard set all 2\nexcalibur-control-center-cli keyboard color set left 255 0 0',
   doctor: 'excalibur-control-center-cli doctor\nexcalibur-control-center-cli doctor --include-dmesg',
 }
 
@@ -314,21 +320,35 @@ export const siteContent: Record<Locale, SiteContent> = {
     },
     guiCli: {
       title: 'GUI & CLI',
-      intro: 'Use the GUI for daily control and the CLI for repeatable checks.',
+      intro:
+        'Use the GUI to control your laptop interactively. Use the CLI to inspect status, change settings from a terminal, or collect diagnostics.',
+      demoAlt: 'Excalibur Control Center for Linux showing its laptop controls',
+      demoCaption:
+        'The GUI brings system profiles, display mode, keyboard lighting, telemetry, and diagnostics together.',
       cards: [
         {
           title: 'GUI',
-          body: 'Desktop controls for profiles, display mode, lighting, telemetry, and diagnostics.',
+          body: 'Launch the desktop app to change system profiles, display mode, keyboard lighting, and inspect hardware telemetry.',
           command: workflowCommands.gui,
         },
         {
           title: 'CLI',
-          body: 'Scriptable access to status, GPU mode, keyboard zones, and support reports.',
+          body: 'Read a summary, check the current GPU mode, or inspect all keyboard lighting zones.',
           command: workflowCommands.cli,
         },
         {
+          title: 'System profiles',
+          body: 'List available profiles, inspect the current setting, and select a profile such as gaming.',
+          command: workflowCommands.profiles,
+        },
+        {
+          title: 'Keyboard lighting',
+          body: 'List zones, set brightness for every zone, or set an RGB color for one zone. The examples set brightness to 2 and the left zone to red.',
+          command: workflowCommands.lighting,
+        },
+        {
           title: 'Support report',
-          body: 'Collect read-only diagnostics when checking a new model or reporting a bug.',
+          body: 'Collect a read-only support report when checking a new model or reporting a problem. Include dmesg when kernel logs are needed.',
           command: workflowCommands.doctor,
         },
       ],
@@ -520,21 +540,35 @@ export const siteContent: Record<Locale, SiteContent> = {
     },
     guiCli: {
       title: 'GUI ve CLI',
-      intro: 'Günlük kontrol için GUI’yi, tekrarlanabilir kontroller için CLI’yi kullanın.',
+      intro:
+        'Dizüstü bilgisayarınızı etkileşimli olarak kontrol etmek için GUI’yi kullanın. Durumu incelemek, terminalden ayarları değiştirmek veya tanılama toplamak için CLI’yi kullanın.',
+      demoAlt: 'Dizüstü bilgisayar denetimlerini gösteren Linux için Excalibur Control Center',
+      demoCaption:
+        'GUI; sistem profillerini, ekran modunu, klavye aydınlatmasını, telemetriyi ve tanılamayı tek yerde sunar.',
       cards: [
         {
           title: 'GUI',
-          body: 'Profiller, ekran modu, aydınlatma, telemetri ve tanılama için masaüstü kontrolleri.',
+          body: 'Sistem profillerini, ekran modunu ve klavye aydınlatmasını değiştirmek; donanım telemetrisini incelemek için masaüstü uygulamasını başlatın.',
           command: workflowCommands.gui,
         },
         {
           title: 'CLI',
-          body: 'Durum, GPU modu, klavye bölgeleri ve destek raporları için betiklenebilir erişim.',
+          body: 'Durum özetini okuyun, geçerli GPU modunu kontrol edin veya tüm klavye aydınlatma bölgelerini inceleyin.',
           command: workflowCommands.cli,
         },
         {
+          title: 'Sistem profilleri',
+          body: 'Kullanılabilir profilleri listeleyin, geçerli ayarı inceleyin ve oyun gibi bir profil seçin.',
+          command: workflowCommands.profiles,
+        },
+        {
+          title: 'Klavye aydınlatması',
+          body: 'Bölgeleri listeleyin, tüm bölgelerin parlaklığını ayarlayın veya tek bir bölge için RGB rengi seçin. Örnekler parlaklığı 2, sol bölgeyi kırmızı yapar.',
+          command: workflowCommands.lighting,
+        },
+        {
           title: 'Destek raporu',
-          body: 'Yeni bir modeli kontrol ederken veya hata bildirirken salt okunur tanılama toplayın.',
+          body: 'Yeni bir modeli kontrol ederken veya sorun bildirirken salt okunur destek raporu toplayın. Kernel günlükleri gerekiyorsa dmesg seçeneğini ekleyin.',
           command: workflowCommands.doctor,
         },
       ],
