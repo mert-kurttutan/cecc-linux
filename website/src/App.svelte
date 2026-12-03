@@ -129,7 +129,7 @@
     </a>
 
     <nav class="grid gap-1 max-lg:flex max-lg:flex-wrap">
-      {#each currentContent.navItems as item}
+      {#each currentContent.navItems as item (item.page)}
         {@const href = localizePath(currentLocale, item.href)}
         <a
           class={[

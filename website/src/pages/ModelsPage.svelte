@@ -21,7 +21,7 @@
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-200 bg-white dark:divide-slate-700 dark:bg-slate-900">
-        {#each content.models.items as model}
+        {#each content.models.items as model (model.model)}
           <tr>
             <th class="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200" scope="row">
               Casper Excalibur {model.model}

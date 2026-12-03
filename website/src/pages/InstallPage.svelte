@@ -14,7 +14,7 @@
   </div>
 
   <div class="mx-auto grid w-full max-w-[900px] grid-cols-1 gap-4">
-    {#each content.install.options as option}
+    {#each content.install.options as option (option.title)}
       {#if option.command}
         <CommandCard
           title={option.title}

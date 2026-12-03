@@ -14,7 +14,7 @@
   </div>
 
   <div class="grid gap-4">
-    {#each content.gettingStarted.steps as step, index}
+    {#each content.gettingStarted.steps as step, index (step.title)}
       <article class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-lg border border-slate-200 bg-white p-4 text-left dark:border-slate-700 dark:bg-slate-900">
         <span class="grid h-9 w-9 place-items-center rounded-lg bg-slate-800 font-extrabold text-white dark:bg-slate-100 dark:text-slate-900">{index + 1}</span>
         <div>

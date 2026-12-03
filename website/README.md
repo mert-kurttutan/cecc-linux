@@ -12,6 +12,7 @@ npm run dev
 ## Checks
 
 ```sh
+npm run lint
 npm run check
 npm run build
 npm run preview
