@@ -604,12 +604,18 @@ static struct casper_quirk_entry gen_newer_than_11 = {
 
 static const struct x86_cpu_id casper_gen[] = {
 	X86_MATCH_VFM(INTEL_KABYLAKE, &gen_older_than_11),
+	X86_MATCH_VFM(INTEL_KABYLAKE_L, &gen_older_than_11),
 	X86_MATCH_VFM(INTEL_COMETLAKE, &gen_older_than_11),
+	X86_MATCH_VFM(INTEL_COMETLAKE_L, &gen_older_than_11),
 	X86_MATCH_VFM(INTEL_TIGERLAKE, &gen_newer_than_11),
+	X86_MATCH_VFM(INTEL_TIGERLAKE_L, &gen_newer_than_11),
 	X86_MATCH_VFM(INTEL_ALDERLAKE, &gen_newer_than_11),
+	X86_MATCH_VFM(INTEL_ALDERLAKE_L, &gen_newer_than_11),
 	X86_MATCH_VFM(INTEL_RAPTORLAKE, &gen_newer_than_11),
-	X86_MATCH_VFM(INTEL_METEORLAKE, &gen_newer_than_11),
+	X86_MATCH_VFM(INTEL_RAPTORLAKE_P, &gen_newer_than_11),
 	X86_MATCH_VFM(INTEL_RAPTORLAKE_S, &gen_newer_than_11),
+	X86_MATCH_VFM(INTEL_METEORLAKE, &gen_newer_than_11),
+	X86_MATCH_VFM(INTEL_METEORLAKE_L, &gen_newer_than_11),
 	{}
 };
 
