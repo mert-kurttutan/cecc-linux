@@ -12,11 +12,11 @@ summary    : Linux control center for Casper Excalibur laptops
 description: |
     GUI and command-line controls for Casper Excalibur laptop hardware.
 builddeps  :
-    - cargo
+    - rust
     - fontconfig-devel
     - libxkbcommon-devel
     - wayland-devel
-    - pkg-config
+    - pkgconf
     - pkgconfig(libudev)
 rundeps    :
     - fontconfig
