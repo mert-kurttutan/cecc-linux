@@ -43,6 +43,42 @@ build fails, the app remains installed; inspect
 `/var/lib/dkms/casper-wmi/<version>/build/make.log` and retry with
 `sudo dkms autoinstall` after resolving the build issue.
 
+### Solus Package
+
+Download the `.eopkg` asset for your release from the
+[GitHub Releases page](https://github.com/mert-kurttutan/cecc-linux/releases),
+then install it with `eopkg`:
+
+```sh
+sudo eopkg install ./excalibur-control-center-<version>-1-1-x86_64.eopkg
+```
+
+The Solus package installs the GUI, CLI, udev permissions, and `casper-wmi`
+DKMS source. Driver installation is a separate step because Solus kernel DKMS
+and header support must be available for the running kernel. If DKMS and
+matching headers are installed, run:
+
+```sh
+sudo excalibur-control-center-install-driver
+sudo usermod -aG excalibur "$USER"
+```
+
+Before removing or upgrading the Solus package, remove the registered DKMS
+driver while its source is still installed:
+
+```sh
+sudo excalibur-control-center-remove-driver
+sudo eopkg remove excalibur-control-center
+```
+
+The driver removal command unloads the module and removes its DKMS registrations
+for all kernels. Solus package recipes do not support automatic removal hooks.
+
+Log out and back in after adding your user to the `excalibur` group. If the
+driver setup command reports missing DKMS or headers, the app can still be
+used for status and any controls exposed by another compatible driver, but
+`casper-wmi` hardware controls will not be available.
+
 After installing either package, add your user to the `excalibur` group and log
 out and back in:
 
