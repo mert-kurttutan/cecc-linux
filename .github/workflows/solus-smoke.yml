@@ -1,0 +1,91 @@
+name: Solus smoke test
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag to test, for example v0.1.42
+        required: true
+        default: v0.1.42
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  solus-smoke:
+    name: Install and smoke test on Solus
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: docker.io/silkeh/solus:slim
+    defaults:
+      run:
+        shell: bash
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || '' }}
+
+    steps:
+      - name: Install smoke-test tools
+        run: |
+          if ! command -v curl >/dev/null 2>&1; then
+            eopkg update-repo
+            eopkg install -y curl
+          fi
+          eopkg update-repo
+
+      - name: Select release tag
+        run: |
+          if [ -z "$RELEASE_TAG" ]; then
+            release_json="$(curl --fail --location --retry 3 \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/latest")"
+            RELEASE_TAG="$(printf '%s\n' "$release_json" \
+              | sed -n 's/.*"tag_name": "\([^"]*\)".*/\1/p' \
+              | head -n 1)"
+            if [ -z "$RELEASE_TAG" ]; then
+              echo "Could not determine latest release tag" >&2
+              exit 1
+            fi
+            echo "RELEASE_TAG=${RELEASE_TAG}" >> "$GITHUB_ENV"
+          fi
+
+          if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid release tag: $RELEASE_TAG" >&2
+            exit 1
+          fi
+          echo "Testing Solus release $RELEASE_TAG"
+
+      - name: Install and smoke test eopkg package
+        run: |
+          version="${RELEASE_TAG#v}"
+          package="excalibur-control-center-${version}-1-1-x86_64.eopkg"
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${package}"
+
+          curl --fail --location --retry 3 "$url" -o "$package"
+          eopkg install -y "./$package"
+
+          test -x /usr/bin/excalibur-control-center-gui
+          test -x /usr/bin/excalibur-control-center-cli
+          test -x /usr/bin/excalibur-control-center-install-driver
+          test -x /usr/bin/excalibur-control-center-remove-driver
+          test -f "/usr/src/casper-wmi-${version}/dkms.conf"
+          grep -Fqx "PACKAGE_VERSION=\"${version}\"" \
+            "/usr/src/casper-wmi-${version}/dkms.conf"
+          for binary in \
+            /usr/bin/excalibur-control-center-gui \
+            /usr/bin/excalibur-control-center-cli; do
+            ldd "$binary" | tee /tmp/ldd-output
+            if grep -q 'not found' /tmp/ldd-output; then
+              echo "Unresolved runtime library in $binary" >&2
+              exit 1
+            fi
+          done
+          excalibur-control-center-cli --help >/dev/null
+          eopkg info excalibur-control-center
