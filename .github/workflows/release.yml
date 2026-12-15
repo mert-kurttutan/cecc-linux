@@ -176,6 +176,44 @@ jobs:
             --packager rpm \
             --target "$ASSET_DIR"
 
+      - name: Build Solus package
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            golang-go \
+            libcurl4-openssl-dev \
+            libgit2-dev
+
+          git clone --depth 1 --branch v1.8.2 \
+            https://github.com/getsolus/solbuild.git /tmp/solbuild
+          make -C /tmp/solbuild build
+          sudo make -C /tmp/solbuild install
+          sudo solbuild init -u
+
+          source_url="https://github.com/${GITHUB_REPOSITORY}/archive/${GITHUB_SHA}.tar.gz"
+          curl -fL "$source_url" -o /tmp/cecc-source.tar.gz
+          source_sha256="$(sha256sum /tmp/cecc-source.tar.gz | cut -d ' ' -f 1)"
+          sed \
+            -e "s|__VERSION__|${RELEASE_VERSION}|g" \
+            -e "s|__SOURCE_URL__|${source_url}|g" \
+            -e "s|__SOURCE_SHA256__|${source_sha256}|g" \
+            packaging/solus/package.yml.in > packaging/solus/package.yml
+
+          sudo solbuild -p main-x86_64 build packaging/solus/package.yml
+
+          mapfile -t packages < <(
+            find . /var/lib/solbuild -type f \
+              -name "excalibur-control-center-${RELEASE_VERSION}-*.eopkg" \
+              -print 2>/dev/null | sort -u
+          )
+          if [ "${#packages[@]}" -ne 1 ]; then
+            echo "Expected one Solus package, found ${#packages[@]}" >&2
+            find . /var/lib/solbuild -type f -name '*.eopkg' -print 2>/dev/null >&2
+            exit 1
+          fi
+          cp "${packages[0]}" "$ASSET_DIR/"
+
       - name: Generate checksums
         working-directory: .
         run: |

@@ -1,0 +1,56 @@
+# Solus package recipe. The release workflow fills in the version and the
+# immutable GitHub source archive URL and checksum before calling solbuild.
+name       : excalibur-control-center
+version    : '__VERSION__'
+release    : 1
+source     :
+    - __SOURCE_URL__ : __SOURCE_SHA256__
+homepage   : https://github.com/mert-kurttutan/cecc-linux
+license    : MIT
+component  : system.utils
+summary    : Linux control center for Casper Excalibur laptops
+description: |
+    GUI and command-line controls for Casper Excalibur laptop hardware.
+builddeps  :
+    - cargo
+    - fontconfig-devel
+    - libxkbcommon-devel
+    - wayland-devel
+    - pkgconfig
+networking : true
+setup      : |
+    cd "$workdir/excalibur-control-center"
+build      : |
+    cd "$workdir/excalibur-control-center"
+    cargo build --locked --release \
+        -p excalibur-control-center-gui \
+        -p excalibur-control-center-cli
+install    : |
+    install -Dm0755 "$workdir/excalibur-control-center/target/release/excalibur-control-center-gui" \
+        "$installdir/usr/bin/excalibur-control-center-gui"
+    install -Dm0755 "$workdir/excalibur-control-center/target/release/excalibur-control-center-cli" \
+        "$installdir/usr/bin/excalibur-control-center-cli"
+    install -Dm0644 "$workdir/packaging/excalibur-control-center.desktop" \
+        "$installdir/usr/share/applications/excalibur-control-center.desktop"
+    install -Dm0644 "$workdir/packaging/excalibur-control-center.svg" \
+        "$installdir/usr/share/icons/hicolor/scalable/apps/excalibur-control-center.svg"
+    install -Dm0755 "$workdir/scripts/driver-bash/apply-sysfs-permissions.sh" \
+        "$installdir/usr/local/libexec/excalibur-control-center/apply-sysfs-permissions"
+    install -Dm0644 "$workdir/casper-wmi/90-excalibur-control-center.rules" \
+        "$installdir/usr/lib/udev/rules.d/90-excalibur-control-center.rules"
+    install -Dm0644 "$workdir/casper-wmi/casper-wmi.c" \
+        "$installdir/usr/src/casper-wmi-__VERSION__/casper-wmi.c"
+    install -Dm0644 "$workdir/casper-wmi/casper-gpu-mode.c" \
+        "$installdir/usr/src/casper-wmi-__VERSION__/casper-gpu-mode.c"
+    install -Dm0644 "$workdir/casper-wmi/Makefile" \
+        "$installdir/usr/src/casper-wmi-__VERSION__/Makefile"
+    sed 's/^PACKAGE_VERSION="[^"]*"$/PACKAGE_VERSION="__VERSION__"/' \
+        "$workdir/casper-wmi/dkms.conf" \
+        > "$installdir/usr/src/casper-wmi-__VERSION__/dkms.conf"
+    sed "s/__VERSION__/${version}/g" "$workdir/packaging/solus/install-driver.sh" \
+        > "$installdir/usr/bin/excalibur-control-center-install-driver"
+    chmod 0755 "$installdir/usr/bin/excalibur-control-center-install-driver"
+    install -Dm0644 "$workdir/packaging/solus/excalibur-control-center.sysusers" \
+        "$installdir/usr/lib/sysusers.d/excalibur-control-center.conf"
+    install -Dm0644 "$workdir/LICENSE" \
+        "$installdir/usr/share/licenses/excalibur-control-center/LICENSE"
