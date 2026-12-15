@@ -6,7 +6,7 @@ if [ "$(id -u)" -ne 0 ]; then
   exit 1
 fi
 
-DRIVER_SOURCE="/usr/src/casper-wmi-__VERSION__"
+DRIVER_SOURCE="/usr/src/casper-wmi-__DRIVER_VERSION__"
 DKMS_CONF="$DRIVER_SOURCE/dkms.conf"
 KERNEL_VERSION="$(uname -r)"
 
