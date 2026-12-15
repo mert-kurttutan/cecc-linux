@@ -88,4 +88,4 @@ jobs:
             fi
           done
           excalibur-control-center-cli --help >/dev/null
-          eopkg list-installed | grep -Fq 'excalibur-control-center'
+          eopkg list-installed | grep -F 'excalibur-control-center' >/dev/null
