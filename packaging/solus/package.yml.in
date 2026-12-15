@@ -17,6 +17,12 @@ builddeps  :
     - libxkbcommon-devel
     - wayland-devel
     - pkg-config
+    - pkgconfig(libudev)
+rundeps    :
+    - fontconfig
+    - libxkbcommon
+    - wayland
+    - systemd
 networking : true
 setup      : |
     workspace_manifest="$(find "$workdir" -maxdepth 4 -type f \
@@ -69,6 +75,9 @@ install    : |
     sed "s/__DRIVER_VERSION__/${version}/g" "$source_root/packaging/solus/install-driver.sh" \
         > "$installdir/usr/bin/excalibur-control-center-install-driver"
     chmod 0755 "$installdir/usr/bin/excalibur-control-center-install-driver"
+    sed "s/__DRIVER_VERSION__/${version}/g" "$source_root/packaging/solus/remove-driver.sh" \
+        > "$installdir/usr/bin/excalibur-control-center-remove-driver"
+    chmod 0755 "$installdir/usr/bin/excalibur-control-center-remove-driver"
     install -Dm0644 "$source_root/packaging/solus/excalibur-control-center.sysusers" \
         "$installdir/usr/lib/sysusers.d/excalibur-control-center.conf"
     install -Dm0644 "$source_root/LICENSE" \

@@ -63,6 +63,17 @@ sudo excalibur-control-center-install-driver
 sudo usermod -aG excalibur "$USER"
 ```
 
+Before removing or upgrading the Solus package, remove the registered DKMS
+driver while its source is still installed:
+
+```sh
+sudo excalibur-control-center-remove-driver
+sudo eopkg remove excalibur-control-center
+```
+
+The driver removal command unloads the module and removes its DKMS registrations
+for all kernels. Solus package recipes do not support automatic removal hooks.
+
 Log out and back in after adding your user to the `excalibur` group. If the
 driver setup command reports missing DKMS or headers, the app can still be
 used for status and any controls exposed by another compatible driver, but
